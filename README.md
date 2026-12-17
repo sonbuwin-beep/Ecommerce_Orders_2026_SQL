@@ -1,10 +1,17 @@
-# Kết quả sơ bộ / Insights nhanh (từ notebook)
+# Phân tích đơn hàng thương mại điện tử
 
-- Tổng dòng: 30.000 (mỗi dòng tương ứng 1 đơn hàng).
-- Số khách hàng: ~8.683.
-- Số sản phẩm: ~2.500.
-- Dữ liệu mẫu hiển thị bắt đầu từ 2023-01-01.
-- Trường `danh_gia` có giá trị không theo thang 1–5 (cần kiểm tra khi phân tích chi tiết).
-- Trường `gia_tri_vong_doi_khach_hang` đã được tính sẵn cho từng khách hàng.
+Notebook dùng SQL Server để kiểm tra chất lượng dữ liệu, phân tích đơn hàng và phân khúc khách hàng. Database không nằm trong repository; cần có quyền truy cập trước khi chạy.
 
-Lưu ý: những phân tích chi tiết hơn (cohort, retention, LTV, phân tích theo product/category, return rate, v.v.) cần chạy toàn bộ notebook `Ecommerce_Orders_2026_SQL.ipynb` trong môi trường có kết nối tới database để tái tạo kết quả.
+## Cấu hình kết nối
+
+Notebook đọc các biến môi trường `DB_USER`, `DB_PASSWORD`, `DB_HOST` và `DB_NAME`. Nếu chưa đặt, notebook sẽ hỏi khi chạy; mật khẩu được nhập ẩn. `DB_PORT` mặc định là `1433`.
+
+`.env.example` liệt kê các biến cần thiết. Notebook không tự đọc file `.env`; hãy đặt các biến trong môi trường chạy hoặc nhập khi được hỏi. Không lưu thông tin đăng nhập trong notebook.
+
+## Chạy
+
+1. Cài Python, SQL Server ODBC Driver 17 và `pyodbc`, `sqlalchemy`, `pandas`, `matplotlib`.
+2. Mở `Ecommerce_Orders_2026_SQL.ipynb` trong Jupyter.
+3. Chạy cell theo thứ tự và kiểm tra kết nối tới database trước khi chạy các truy vấn.
+
+Các kết quả trong notebook phụ thuộc vào dữ liệu hiện có trên SQL Server, nên cần chạy lại để cập nhật.

@@ -1,17 +1,20 @@
-# Phân tích đơn hàng thương mại điện tử
+# E-commerce Orders Analysis
 
-Notebook dùng SQL Server để kiểm tra chất lượng dữ liệu, phân tích đơn hàng và phân khúc khách hàng. Database không nằm trong repository; cần có quyền truy cập trước khi chạy.
+Phân tích dữ liệu đơn hàng thương mại điện tử bằng SQL Server và Python. Notebook làm việc với bảng có 30.000 đơn hàng, 8.683 khách hàng và 2.500 sản phẩm.
 
-## Cấu hình kết nối
+## Phạm vi
 
-Notebook đọc các biến môi trường `DB_USER`, `DB_PASSWORD`, `DB_HOST` và `DB_NAME`. Nếu chưa đặt, notebook sẽ hỏi khi chạy; mật khẩu được nhập ẩn. `DB_PORT` mặc định là `1433`.
+- Dùng T-SQL để xem cấu trúc dữ liệu và kiểm tra NULL, mã đơn trùng, cùng một số điều kiện logic.
+- Phân tích doanh thu, lợi nhuận, xu hướng theo thời gian, nhóm khách hàng và CLV.
+- So sánh các chỉ số theo mức giảm giá, phương thức thanh toán và vận chuyển để tìm mối liên hệ với kết quả kinh doanh; đây là phân tích mô tả, không khẳng định quan hệ nhân quả.
+- Kết nối SQL Server với Python qua SQLAlchemy; dùng Pandas nhận kết quả và Matplotlib trình bày biểu đồ.
 
-`.env.example` liệt kê các biến cần thiết. Notebook không tự đọc file `.env`; hãy đặt các biến trong môi trường chạy hoặc nhập khi được hỏi. Không lưu thông tin đăng nhập trong notebook.
+Notebook hiện ghi nhận không có NULL ở 10 trường được kiểm tra và không có mã đơn hàng trùng. Một số quy tắc dữ liệu, như thang điểm đánh giá, cần xác nhận với định nghĩa nguồn trước khi coi là lỗi. Quy trình chủ yếu kiểm tra và phân tích; không tự động sửa dữ liệu trong database.
 
 ## Chạy
 
-1. Cài Python, SQL Server ODBC Driver 17 và `pyodbc`, `sqlalchemy`, `pandas`, `matplotlib`.
-2. Mở `Ecommerce_Orders_2026_SQL.ipynb` trong Jupyter.
-3. Chạy cell theo thứ tự và kiểm tra kết nối tới database trước khi chạy các truy vấn.
+1. Cài SQL Server ODBC Driver 17 cùng `pyodbc`, `sqlalchemy`, `pandas` và `matplotlib`.
+2. Cấu hình `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_NAME` (và tùy chọn `DB_PORT`) trong môi trường chạy. Nếu chưa cấu hình, notebook sẽ hỏi; mật khẩu được nhập ẩn.
+3. Mở `Ecommerce_Orders_2026_SQL.ipynb` trong Jupyter và chạy cell theo thứ tự.
 
-Các kết quả trong notebook phụ thuộc vào dữ liệu hiện có trên SQL Server, nên cần chạy lại để cập nhật.
+Database không nằm trong repository. Kết quả phụ thuộc vào dữ liệu trên SQL Server và cần chạy lại để cập nhật, đặc biệt với các phân tích phương thức vận chuyển chưa lưu kết quả trong notebook.
